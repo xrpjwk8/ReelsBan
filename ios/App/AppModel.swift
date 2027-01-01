@@ -44,12 +44,12 @@ import Combine
             showingAppPicker = true
         }
     }
-    func authorize() async {
+    func authorize(openPicker: Bool = true) async {
         guard !busy else { return }
-        if authorized { showingAppPicker = true; return }
+        if authorized { showingAppPicker = openPicker; return }
         busy = true
         notice = nil
-        openPickerAfterAuthorization = true
+        openPickerAfterAuthorization = openPicker
         do {
             try await AuthorizationCenter.shared.requestAuthorization(for: .individual)
         } catch {
@@ -77,7 +77,7 @@ import Combine
     }
     func saveName() {
         guard SharedState.saveDisplayName(displayName) else {
-            nameNotice = L("이름을 저장하지 못했어요. 앱 그룹 설정을 확인해주세요.", "Couldn't save your name. Check the App Group configuration.")
+            nameNotice = L("이름을 저장하지 못했어요. 앱을 다시 실행한 뒤 시도해주세요.", "Couldn't save your name. Restart the app and try again.")
             return
         }
         displayName = SharedState.displayName
@@ -85,7 +85,7 @@ import Combine
     }
     func save() {
         saveConfirmation = nil
-        guard SharedState.defaults != nil else { notice = L("앱 그룹 설정을 확인해주세요. 모든 타깃에 같은 App Group과 개발 팀이 필요해요.", "Check the App Group configuration. All targets need the same App Group and development team."); return }
+        guard SharedState.defaults != nil else { notice = L("설정을 저장할 수 없어요. 앱을 다시 실행한 뒤 시도해주세요.", "Couldn't save settings. Restart the app and try again."); return }
         guard SharedState.saveDisplayName(displayName) else {
             notice = L("이름을 저장하지 못했어요. 다시 시도해주세요.", "Couldn't save your name. Please try again.")
             return

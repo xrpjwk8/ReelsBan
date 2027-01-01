@@ -7,6 +7,7 @@ ReelsBan iPhone 앱은 개인정보를 수집하지 않습니다. 개발자의 �
 ## 기기에만 저장되는 정보
 
 - 직접 입력한 이름 또는 별명 (선택)
+- 차단 화면용으로 고른 사진의 작은 사본 (선택). 시스템 사진 선택기를 사용하며 사진 보관함 전체에는 접근하지 않습니다.
 - 선택한 앱을 가리키는 Apple의 비공개 식별값과 앱별 사용 시간 한도
 - 차단 기록, 이동할 웹사이트 주소, 언어 설정
 
@@ -32,7 +33,7 @@ Last updated: 2027-01-02
 
 The ReelsBan iPhone app does not collect personal data. It has no developer server, account, analytics, advertising or tracking.
 
-**Stored only on your device:** an optional name or nickname, Apple's opaque tokens for the apps you select and their daily limits, block records, your chosen website address, and your language setting. None of this is sent to the developer. You can change or remove it in the app, or by deleting the app.
+**Stored only on your device:** an optional name or nickname, an optional small copy of a photo you pick for the limit screen (chosen with the system photo picker, without access to your whole library), Apple's opaque tokens for the apps you select and their daily limits, block records, your chosen website address, and your language setting. None of this is sent to the developer. You can change or remove it in the app, or by deleting the app.
 
 **Screen Time:** the app uses Apple's Family Controls permission to limit apps. Usage time is displayed by Apple's reporting feature; the developer cannot receive or read it. You can revoke the permission in iPhone Settings.
 

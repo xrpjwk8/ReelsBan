@@ -27,7 +27,7 @@ final class DailyPolicyTests: XCTestCase {
         XCTAssertTrue(DailyPolicy.shouldShield(enabled: true, revision: "a", blockedRevision: "a", blockedDay: DailyPolicy.day(at: now), now: now))
     }
     func testDestinationValidation() {
-        XCTAssertEqual(DailyPolicy.destinationURL("  "), DailyPolicy.defaultDestination)
+        XCTAssertNil(DailyPolicy.destinationURL("  "))
         XCTAssertEqual(DailyPolicy.destinationURL(" https://example.com/path?q=1 ")?.absoluteString, "https://example.com/path?q=1")
         XCTAssertNotNil(DailyPolicy.destinationURL("http://example.com"))
         for invalid in ["javascript:alert(1)", "file:///tmp/test", "example.com", "https://", "https://user:password@example.com", "https://exa mple.com"] {

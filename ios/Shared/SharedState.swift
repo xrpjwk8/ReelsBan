@@ -7,6 +7,7 @@ import FamilyControls
 import ManagedSettings
 import DeviceActivity
 import CryptoKit
+import UIKit
 
 struct AppLimit: Codable, Identifiable, Equatable {
     var id: String
@@ -75,11 +76,43 @@ enum SharedState {
             return true
         } catch { return false }
     }
-    static var jobURL: URL {
-        DailyPolicy.destinationURL(defaults?.string(forKey: "destinationURL") ?? "") ?? DailyPolicy.defaultDestination
+    private static var shieldImageFile: URL? { groupContainer?.appendingPathComponent("shield-image.png") }
+    /// The user's picture for the limit screen. Nil shows the default hourglass.
+    static var shieldImageData: Data? { shieldImageFile.flatMap { try? Data(contentsOf: $0) } }
+    static var shieldImage: UIImage? { shieldImageData.flatMap { UIImage(data: $0, scale: 3) } }
+    /// Makes a small square copy: the shield extension has little memory and shows it as an icon.
+    static func makeShieldImage(_ data: Data) -> Data? {
+        guard let source = UIImage(data: data), source.size.width > 0, source.size.height > 0 else { return nil }
+        let side: CGFloat = 360
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let scale = side / min(source.size.width, source.size.height)
+        let size = CGSize(width: source.size.width * scale, height: source.size.height * scale)
+        return UIGraphicsImageRenderer(size: CGSize(width: side, height: side), format: format).pngData { _ in
+            UIBezierPath(roundedRect: CGRect(x: 0, y: 0, width: side, height: side), cornerRadius: 72).addClip()
+            source.draw(in: CGRect(x: (side - size.width) / 2, y: (side - size.height) / 2, width: size.width, height: size.height))
+        }
+    }
+    static func saveShieldImage(_ png: Data) -> Bool {
+        guard let file = shieldImageFile else { return false }
+        return (try? png.write(to: file, options: .atomic)) != nil
+    }
+    static func removeShieldImage() -> Bool {
+        guard let file = shieldImageFile else { return false }
+        if !FileManager.default.fileExists(atPath: file.path) { return true }
+        return (try? FileManager.default.removeItem(at: file)) != nil
+    }
+    /// The website offered on the limit screen. Nil until the user sets one.
+    static var jobURL: URL? {
+        DailyPolicy.destinationURL(defaults?.string(forKey: "destinationURL") ?? "")
     }
     static func saveDestination(_ text: String) -> Bool {
-        guard let defaults, let url = DailyPolicy.destinationURL(text) else { return false }
+        guard let defaults else { return false }
+        if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            defaults.removeObject(forKey: "destinationURL")
+            return true
+        }
+        guard let url = DailyPolicy.destinationURL(text) else { return false }
         defaults.set(url.absoluteString, forKey: "destinationURL")
         return true
     }

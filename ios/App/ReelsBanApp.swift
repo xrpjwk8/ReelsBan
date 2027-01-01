@@ -1,13 +1,13 @@
 import SwiftUI
 
 @MainActor final class JobRouter: ObservableObject {
-    enum Destination: String, Identifiable {
-        case settings, limit
-        var id: String { rawValue }
+    struct Site: Identifiable {
+        let url: URL
+        var id: URL { url }
     }
-    @Published var destination: Destination?
+    @Published var site: Site?
     func consumeRequest() {
-        if SharedState.consumeJobRequest() { destination = .limit }
+        if SharedState.consumeJobRequest(), let url = SharedState.jobURL { site = Site(url: url) }
     }
 }
 

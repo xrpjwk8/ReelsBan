@@ -4,9 +4,14 @@ import ExtensionKit
 
 @main
 struct UsageReportExtension: DeviceActivityReportExtension {
+    // The report runs in its own process, so language and appearance travel in the context name.
     var body: some DeviceActivityReportScene {
-        TodayAppReport(english: false) { configuration in TodayUsageView(configuration: configuration, english: false) }
-        TodayAppReport(english: true) { configuration in TodayUsageView(configuration: configuration, english: true) }
+        TodayAppReport(english: false, theme: "system") { TodayUsageView(configuration: $0, english: false, theme: "system") }
+        TodayAppReport(english: false, theme: "light") { TodayUsageView(configuration: $0, english: false, theme: "light") }
+        TodayAppReport(english: false, theme: "dark") { TodayUsageView(configuration: $0, english: false, theme: "dark") }
+        TodayAppReport(english: true, theme: "system") { TodayUsageView(configuration: $0, english: true, theme: "system") }
+        TodayAppReport(english: true, theme: "light") { TodayUsageView(configuration: $0, english: true, theme: "light") }
+        TodayAppReport(english: true, theme: "dark") { TodayUsageView(configuration: $0, english: true, theme: "dark") }
     }
 }
 
@@ -17,7 +22,8 @@ struct UsageConfiguration {
 
 struct TodayAppReport: DeviceActivityReportScene {
     let english: Bool
-    var context: DeviceActivityReport.Context { .init("reelsban.today.app." + (english ? "en" : "ko")) }
+    let theme: String
+    var context: DeviceActivityReport.Context { .init("reelsban.today.app." + (english ? "en" : "ko") + "." + theme) }
     let content: (UsageConfiguration) -> TodayUsageView
 
     func makeConfiguration(representing data: DeviceActivityResults<DeviceActivityData>) async -> UsageConfiguration {
@@ -40,6 +46,8 @@ struct TodayAppReport: DeviceActivityReportScene {
 struct TodayUsageView: View {
     let configuration: UsageConfiguration
     let english: Bool
+    let theme: String
+    @Environment(\.colorScheme) private var systemScheme
     private func text(_ korean: String, _ translated: String) -> String { english ? translated : korean }
     private var duration: String {
         let seconds = max(0, Int(configuration.seconds))
@@ -60,5 +68,6 @@ struct TodayUsageView: View {
                 Text(text("사용 후 새로고침해주세요.", "Refresh after using the app.")).font(.caption).foregroundStyle(.secondary)
             }
         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .environment(\.colorScheme, theme == "dark" ? .dark : theme == "light" ? .light : systemScheme)
     }
 }

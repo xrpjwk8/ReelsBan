@@ -13,10 +13,9 @@ public enum DailyPolicy {
         })
     }
     public static let defaultMinutes = 30
-    public static let defaultDestination = URL(string: "https://mcdonalds.recruiter.co.kr/career/jobs/130416")!
     public static func destinationURL(_ input: String) -> URL? {
         let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
-        if text.isEmpty { return defaultDestination }
+        if text.isEmpty { return nil }
         guard !text.contains(where: { $0.isWhitespace }),
               let components = URLComponents(string: text),
               let scheme = components.scheme?.lowercased(), ["https", "http"].contains(scheme),
