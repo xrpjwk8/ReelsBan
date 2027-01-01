@@ -9,13 +9,17 @@
 /* Begin PBXBuildFile section */
 		0190877F389C4E8CB2102A1B /* ActivityMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52566087619F2F5AAA1B8AB6 /* ActivityMonitor.swift */; };
 		02BFC6A7F035C669F20E1BCF /* DailyPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAFAB2E09D6DB3354514C27B /* DailyPolicy.swift */; };
+		04E63BE5900AC7C8DD5F923D /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A47A030124DC998E9D7A6601 /* PrivacyInfo.xcprivacy */; };
+		09F070AF63AE4F6BC724F7DD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A47A030124DC998E9D7A6601 /* PrivacyInfo.xcprivacy */; };
 		0BC76B6B1BB88FDD9B2B9635 /* ShieldConfigurationExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6197F3D39330164296561FC /* ShieldConfigurationExtension.swift */; };
 		0F4E120E6298B0E4F288923F /* DailyPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAFAB2E09D6DB3354514C27B /* DailyPolicy.swift */; };
 		2744F6A161FC12F6D005EABD /* ActivityMonitor.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E765FF2793B668CE00856306 /* ActivityMonitor.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		2BB6E5E1C22350ED094F34BE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A47A030124DC998E9D7A6601 /* PrivacyInfo.xcprivacy */; };
 		359C595C205B90E5EC526115 /* SharedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0CDE440CF19639562978BBF /* SharedState.swift */; };
 		5976DD54C6458951817F3863 /* DailyPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAFAB2E09D6DB3354514C27B /* DailyPolicy.swift */; };
 		65C53DF84FA34863A9DE8100 /* DailyPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAFAB2E09D6DB3354514C27B /* DailyPolicy.swift */; };
 		6A7E00BF794CAD01A6AB90D8 /* UsageReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD7C3A6C7F2746B6A76121F /* UsageReport.swift */; };
+		726B02B5CD2BC8ACBC608BB6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A47A030124DC998E9D7A6601 /* PrivacyInfo.xcprivacy */; };
 		769241E32AC1378AF165A002 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A90B6A9DA972546827512B /* AppLanguage.swift */; };
 		812A40C6633AEBF0F42EDA43 /* ShieldActionExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE347CFF6CF5B03B3BAE1023 /* ShieldActionExtension.swift */; };
 		88D7EAB3DCBE34917AD371D7 /* SharedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0CDE440CF19639562978BBF /* SharedState.swift */; };
@@ -105,6 +109,7 @@
 		8154918EA8193F84B643BA6F /* ReelsBan.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ReelsBan.entitlements; sourceTree = "<group>"; };
 		87477148CD3B07E02D61BB46 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		958D2624620516F7E3407EE5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A47A030124DC998E9D7A6601 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		B5D0E97751C3406F63A420F6 /* ShieldConfiguration.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ShieldConfiguration.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B6197F3D39330164296561FC /* ShieldConfigurationExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldConfigurationExtension.swift; sourceTree = "<group>"; };
 		B7B11A8C7B3F6681A29B030F /* ReelsBan.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ReelsBan.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -165,6 +170,7 @@
 			isa = PBXGroup;
 			children = (
 				27A90B6A9DA972546827512B /* AppLanguage.swift */,
+				A47A030124DC998E9D7A6601 /* PrivacyInfo.xcprivacy */,
 				C0CDE440CF19639562978BBF /* SharedState.swift */,
 			);
 			path = Shared;
@@ -236,6 +242,7 @@
 			buildConfigurationList = CC20136073A5B45343ED296A /* Build configuration list for PBXNativeTarget "ActivityMonitor" */;
 			buildPhases = (
 				83ABFEDFE2BC38DC0105073A /* Sources */,
+				B9D89A1DC7F3499946070256 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -253,6 +260,7 @@
 			buildConfigurationList = 39AC99D615A06F791B7BA2A6 /* Build configuration list for PBXNativeTarget "ShieldConfiguration" */;
 			buildPhases = (
 				A8EB94E7D0D79802876A6296 /* Sources */,
+				07E23F902947B5BAF1FBFDA9 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -311,6 +319,7 @@
 			buildConfigurationList = A4C1E0B441B0099493D5B6CC /* Build configuration list for PBXNativeTarget "ShieldAction" */;
 			buildPhases = (
 				B84E34BF3727552522D66B74 /* Sources */,
+				B68BBB3ABC77C0B9C22BB5FC /* Resources */,
 			);
 			buildRules = (
 			);
@@ -378,11 +387,36 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		07E23F902947B5BAF1FBFDA9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				09F070AF63AE4F6BC724F7DD /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		17E4528A93B77141FB7DF33D /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				A7C790F6F9599B0113FAABA4 /* Assets.xcassets in Resources */,
+				726B02B5CD2BC8ACBC608BB6 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B68BBB3ABC77C0B9C22BB5FC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				04E63BE5900AC7C8DD5F923D /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B9D89A1DC7F3499946070256 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2BB6E5E1C22350ED094F34BE /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
