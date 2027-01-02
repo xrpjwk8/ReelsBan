@@ -32,7 +32,7 @@ struct ContentView: View {
             model.saveConfirmation = nil
             usageRefresh = Date()
         }
-        .onChange(of: theme) { _, value in value.apply() }
+        .onChange(of: theme) { _, value in value.apply(animated: true) }
         .alert(L("저장 완료", "Saved"), isPresented: Binding(
             get: { model.saveConfirmation != nil },
             set: { if !$0 { model.saveConfirmation = nil } }

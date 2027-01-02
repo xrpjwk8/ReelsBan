@@ -2,21 +2,32 @@ import SwiftUI
 import UIKit
 import PhotosUI
 
-enum AppTheme: String, CaseIterable, Identifiable {
+enum AppTheme: String {
     case system, light, dark
-    var id: String { rawValue }
-    var title: String {
-        switch self {
-        case .system: return L("시스템", "System")
-        case .light: return L("라이트", "Light")
-        case .dark: return L("다크", "Dark")
-        }
-    }
+    @MainActor private static var pending: Task<Void, Never>?
+
     /// Overrides the window so sheets and full-screen covers follow too.
-    @MainActor func apply() {
+    @MainActor func apply(animated: Bool = false) {
         let style: UIUserInterfaceStyle = self == .light ? .light : self == .dark ? .dark : .unspecified
-        for scene in UIApplication.shared.connectedScenes {
-            (scene as? UIWindowScene)?.windows.forEach { $0.overrideUserInterfaceStyle = style }
+        let animated = animated && !UIAccessibility.isReduceMotionEnabled
+        let change: @MainActor () -> Void = {
+            for scene in UIApplication.shared.connectedScenes {
+                (scene as? UIWindowScene)?.windows.forEach { window in
+                    guard window.overrideUserInterfaceStyle != style else { return }
+                    guard animated else { window.overrideUserInterfaceStyle = style; return }
+                    UIView.transition(with: window, duration: 0.3, options: [.transitionCrossDissolve, .allowAnimatedContent, .allowUserInteraction]) {
+                        window.overrideUserInterfaceStyle = style
+                    }
+                }
+            }
+        }
+        Self.pending?.cancel()
+        guard animated else { return change() }
+        // The cross dissolve ghosts anything that is moving, so wait until the toggle's knob
+        // rests mid-eclipse.
+        Self.pending = Task {
+            try? await Task.sleep(for: .seconds(ThemeToggle.duration * 0.4))
+            if !Task.isCancelled { change() }
         }
     }
 }
@@ -27,6 +38,7 @@ struct SettingsView: View {
     @ObservedObject var model: AppModel
     @Binding var language: AppLanguage
     @Binding var theme: AppTheme
+    @Environment(\.colorScheme) private var colorScheme
     @State private var name = SharedState.displayName
     @State private var site = SharedState.jobURL
     @State private var image = SharedState.shieldImage
@@ -52,9 +64,11 @@ struct SettingsView: View {
                     }
                 }
                 Section(L("화면", "Display")) {
-                    Picker(L("화면 모드", "Appearance"), selection: $theme) {
-                        ForEach(AppTheme.allCases) { Text($0.title).tag($0) }
-                    }
+                    Toggle(L("시스템 설정 따르기", "Use system appearance"), isOn: followsSystem).tint(.green)
+                    ThemeToggle(isDark: isDark, lightLabel: L("라이트", "Light"), darkLabel: L("다크", "Dark"))
+                        .disabled(theme == .system)
+                        .listRowInsets(EdgeInsets())
+                        .listRowSeparator(.hidden)
                     Picker("언어 / Language", selection: $language) {
                         ForEach(AppLanguage.allCases) { Text($0.title).tag($0) }
                     }
@@ -80,6 +94,19 @@ struct SettingsView: View {
                 image = SharedState.shieldImage
             }
         }
+    }
+
+    private var followsSystem: Binding<Bool> {
+        // Turning it off keeps the look that is on screen.
+        Binding(get: { theme == .system }, set: { theme = $0 ? .system : colorScheme == .dark ? .dark : .light })
+    }
+
+    private var isDark: Binding<Bool> {
+        Binding(
+            get: { theme == .system ? colorScheme == .dark : theme == .dark },
+            // A disabled toggle still settles after following the system; that must not pin the theme.
+            set: { dark in if theme != .system { theme = dark ? .dark : .light } }
+        )
     }
 }
 

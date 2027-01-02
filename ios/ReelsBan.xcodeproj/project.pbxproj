@@ -22,6 +22,7 @@
 		6A7E00BF794CAD01A6AB90D8 /* UsageReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FD7C3A6C7F2746B6A76121F /* UsageReport.swift */; };
 		726B02B5CD2BC8ACBC608BB6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A47A030124DC998E9D7A6601 /* PrivacyInfo.xcprivacy */; };
 		769241E32AC1378AF165A002 /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A90B6A9DA972546827512B /* AppLanguage.swift */; };
+		80E7B7E89130463C0B297A22 /* ThemeToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16814ABE3E65292AF10FB68 /* ThemeToggle.swift */; };
 		812A40C6633AEBF0F42EDA43 /* ShieldActionExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE347CFF6CF5B03B3BAE1023 /* ShieldActionExtension.swift */; };
 		88D7EAB3DCBE34917AD371D7 /* SharedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0CDE440CF19639562978BBF /* SharedState.swift */; };
 		8D5CD9E2CA9E0385FCD25E0F /* SharedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0CDE440CF19639562978BBF /* SharedState.swift */; };
@@ -122,6 +123,7 @@
 		BE14C68D91AC948C4DD8ABD6 /* ReelsBan.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ReelsBan.entitlements; sourceTree = "<group>"; };
 		BE347CFF6CF5B03B3BAE1023 /* ShieldActionExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShieldActionExtension.swift; sourceTree = "<group>"; };
 		C0CDE440CF19639562978BBF /* SharedState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedState.swift; sourceTree = "<group>"; };
+		C16814ABE3E65292AF10FB68 /* ThemeToggle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeToggle.swift; sourceTree = "<group>"; };
 		C503F9E87133AF155A922937 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		C85F0C59015CEDB4EB498FE9 /* ReelsBan.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ReelsBan.entitlements; sourceTree = "<group>"; };
 		DB3C61B231F1D05037439A03 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -239,6 +241,7 @@
 				DFF7934AACE08B4414278EF7 /* ReelsBan.entitlements */,
 				460459CA54BEEFB69A910B04 /* ReelsBanApp.swift */,
 				BB45D834070E1A2F4ADFCF6C /* SettingsView.swift */,
+				C16814ABE3E65292AF10FB68 /* ThemeToggle.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -445,6 +448,7 @@
 				9B7ADF4BCA2C5BE1CC88DF4D /* ReelsBanApp.swift in Sources */,
 				B149DED2A34B8481FF548FAE /* SettingsView.swift in Sources */,
 				359C595C205B90E5EC526115 /* SharedState.swift in Sources */,
+				80E7B7E89130463C0B297A22 /* ThemeToggle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
