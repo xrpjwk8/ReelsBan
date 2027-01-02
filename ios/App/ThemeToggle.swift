@@ -34,7 +34,6 @@ struct ThemeToggle: View {
     @State private var dragStart: Double?
     /// 1 while a finger is down: the glass drop swells.
     @State private var press = 0.0
-    @GestureState private var dragging = false
 
     init(isDark: Binding<Bool>, lightLabel: String, darkLabel: String) {
         _isDark = isDark
@@ -50,13 +49,13 @@ struct ThemeToggle: View {
                 Color.clear
                     .frame(width: width, height: width * Metric.canvas.height / Metric.canvas.width)
                     .contentShape(Capsule())
-                    .gesture(scrub)
-            }
-            // Also covers a drag the system cancels (scrolling), which never reports an end.
-            .onChange(of: dragging) { _, active in
-                guard !active, dragStart != nil || press > 0 else { return }
-                dragStart = nil
-                settle(dark: progress > 0.5)
+                    .onTapGesture { settle(dark: !isDark) }
+                    // Only tracks the touch for the swelling drop; a scroll cancels it.
+                    .onLongPressGesture(minimumDuration: 60, perform: {}) { pressing in
+                        guard dragStart == nil else { return }
+                        withAnimation(reduceMotion ? nil : .spring(response: 0.25, dampingFraction: 0.65)) { press = pressing ? 1 : 0 }
+                    }
+                    .gesture(HorizontalPan(changed: scrub, ended: release))
             }
             // The value can change from outside, e.g. when following the system setting.
             .onChange(of: isDark) { _, dark in
@@ -70,26 +69,17 @@ struct ThemeToggle: View {
             }
     }
 
-    private var scrub: some Gesture {
-        DragGesture(minimumDistance: 0)
-            .updating($dragging) { _, state, _ in state = true }
-            .onChanged { value in
-                if press == 0 {
-                    withAnimation(reduceMotion ? nil : .spring(response: 0.25, dampingFraction: 0.65)) { press = 1 }
-                }
-                // Small wobbles still count as a tap.
-                guard dragStart != nil || abs(value.translation.width) > 4 else { return }
-                let start = dragStart ?? progress
-                dragStart = start
-                // One toggle width of travel scrubs the whole transition.
-                progress = min(max(start + value.translation.width / width, 0), 1)
-            }
-            .onEnded { value in
-                // A vertical swipe is neither a tap nor a drag.
-                let tapped = dragStart == nil && abs(value.translation.width) <= 10 && abs(value.translation.height) <= 10
-                dragStart = nil
-                settle(dark: tapped ? !isDark : progress > 0.5)
-            }
+    private func scrub(_ translation: CGFloat) {
+        let start = dragStart ?? progress
+        dragStart = start
+        press = 1
+        // One toggle width of travel scrubs the whole transition.
+        progress = min(max(start + translation / width, 0), 1)
+    }
+
+    private func release() {
+        dragStart = nil
+        settle(dark: progress > 0.5)
     }
 
     private func settle(dark: Bool) {
@@ -100,6 +90,37 @@ struct ThemeToggle: View {
             press = 0
         }
         isDark = dark
+    }
+}
+
+/// A pan that only starts sideways, so a vertical swipe still scrolls the form.
+/// A SwiftUI drag gesture would claim the touch in every direction.
+private struct HorizontalPan: UIGestureRecognizerRepresentable {
+    let changed: (CGFloat) -> Void
+    let ended: () -> Void
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizerShouldBegin(_ recognizer: UIGestureRecognizer) -> Bool {
+            guard let pan = recognizer as? UIPanGestureRecognizer else { return true }
+            let velocity = pan.velocity(in: pan.view)
+            return abs(velocity.x) > abs(velocity.y)
+        }
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.delegate = context.coordinator
+        return pan
+    }
+
+    func handleUIGestureRecognizerAction(_ pan: UIPanGestureRecognizer, context: Context) {
+        switch pan.state {
+        case .began, .changed: changed(pan.translation(in: pan.view).x)
+        case .ended, .cancelled, .failed: ended()
+        default: break
+        }
     }
 }
 
