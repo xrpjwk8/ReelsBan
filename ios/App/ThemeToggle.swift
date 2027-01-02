@@ -153,9 +153,19 @@ struct ToggleArt: View, Animatable {
 
     var body: some View {
         ZStack {
-            track
-            labels
-            knob.offset(x: knobX)
+            // The drop is a shader: it bends the track, labels and its own shadow.
+            ZStack {
+                track
+                labels
+            }
+            .frame(width: Metric.canvas.width, height: Metric.canvas.height)
+            .background { dropShadow.offset(x: knobX) }
+            .drawingGroup()
+            .layerEffect(ShaderLibrary.glassDrop(
+                .float2(Metric.canvas.width / 2 + knobX, Metric.canvas.height / 2),
+                .float2(knobSize.width / 2, knobSize.height / 2),
+                .float(night), .float(corona)
+            ), maxSampleOffset: CGSize(width: 70, height: 70))
             CelestialIcon(progress: progress, corona: corona).offset(x: knobX)
         }
         .frame(width: Metric.canvas.width, height: Metric.canvas.height)
@@ -197,51 +207,18 @@ struct ToggleArt: View, Animatable {
         .font(.custom("AvenirNext-Regular", size: 64))
     }
 
-    private var knob: some View {
+    private var knobSize: CGSize {
         let scale = 0.82 + 0.18 * lift
-        let size = CGSize(width: Metric.knob.width * scale - 14 * stretch, height: Metric.knob.height * scale + 8 * stretch)
-        let shape = RoundedRectangle(cornerRadius: size.width / 2, style: .continuous)
-        return ZStack {
-            shape.fill(LinearGradient(
-                colors: [.white.opacity(0.34 - 0.30 * night), .white.opacity(0.06 - 0.05 * night), .white.opacity(0.24 - 0.22 * night)],
-                startPoint: .top, endPoint: .bottom))
-            cap(size: size, top: true)
-            cap(size: size, top: false)
-            // Specular spot on the upper left, light only.
-            Ellipse().fill(.white)
-                .frame(width: 44, height: 24)
-                .blur(radius: 9)
-                .offset(x: -8, y: -size.height / 2 + 34)
-                .opacity(1 - night)
-            shape.strokeBorder(.white.opacity(0.85 - 0.70 * night), lineWidth: 2.5)
-            shape.strokeBorder(.white.opacity(0.45 - 0.42 * night), lineWidth: 12)
-                .blur(radius: 8).clipShape(shape)
-            // The corona catches the lower right rim.
-            shape.strokeBorder(
-                LinearGradient(colors: [.clear, .clear, gold], startPoint: .topLeading, endPoint: .bottomTrailing),
-                lineWidth: 3)
-                .opacity(corona)
-        }
-        .frame(width: size.width, height: size.height)
-        .background {
-            shape.fill(.black.opacity(0.001))
-                .shadow(color: .black.opacity(0.28 + 0.3 * night), radius: 30, y: 28)
-        }
+        return CGSize(width: Metric.knob.width * scale - 14 * stretch, height: Metric.knob.height * scale + 8 * stretch)
     }
 
-    /// The bulge of glass above and below the track.
-    private func cap(size: CGSize, top: Bool) -> some View {
-        let bounds = CGRect(origin: .zero, size: size)
-        let outline = Path(roundedRect: bounds.insetBy(dx: 11, dy: 11), cornerRadius: size.width / 2 - 11, style: .continuous)
-        let edge = (size.height - Metric.track.height) / 2
-        let band = CGRect(x: 26, y: top ? -40 : size.height - edge, width: size.width - 52, height: edge + 40)
-        let path = outline.intersection(Path(roundedRect: band, cornerRadius: 28, style: .continuous))
-        return ZStack {
-            path.fill(.white.opacity(0.16 - 0.14 * night))
-            path.stroke(.white.opacity(0.7 - 0.6 * night), lineWidth: 2)
-            path.stroke(.white.opacity(0.4 - 0.36 * night), lineWidth: 8).blur(radius: 5)
-        }
-        .frame(width: size.width, height: size.height)
+    /// Drawn under the glass, so the shader bends it along with the track.
+    private var dropShadow: some View {
+        RoundedRectangle(cornerRadius: knobSize.width / 2, style: .continuous)
+            .fill(.black.opacity(0.28 + 0.3 * night))
+            .frame(width: knobSize.width - 24, height: knobSize.height - 24)
+            .blur(radius: 26)
+            .offset(y: 34)
     }
 }
 
